@@ -1,0 +1,6 @@
+controller:
+  replicaCount: 1
+  region: eu-north-1
+
+node:
+  hostNetwork: true
