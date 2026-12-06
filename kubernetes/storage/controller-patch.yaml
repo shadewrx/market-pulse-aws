@@ -1,0 +1,18 @@
+spec:
+  template:
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+        - name: ebs-plugin
+          ports:
+            - $patch: replace
+            - containerPort: 19808
+              name: healthz
+              protocol: TCP
+
+        - name: liveness-probe
+          args:
+            - --csi-address=/csi/csi.sock
+            - --probe-timeout=60s
+            - --health-port=19808
